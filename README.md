@@ -1,279 +1,201 @@
-# 🏥 Assignment: Disease Diagnosis & Profiling Dashboard
-
-## 🎯 Objective
-
-Design and develop a **Disease Diagnosis & Profiling Dashboard (Frontend + API Integration Ready)** based on a Random Forest Machine Learning model.
-
-The backend ML script performs:
-
-* Data preprocessing
-* Model training (RandomForestClassifier)
-* Model evaluation
-* Feature importance extraction
-* Risk prediction for new patients
-
-Your task is to design a professional dashboard UI that consumes backend APIs and displays model insights clearly.
 
 ---
 
-# 📌 Part 1: Dashboard Layout Design (Frontend)
+# 🏥 Disease Diagnosis Dashboard – Simple 6 Steps Guide
 
-## 🔷 Overall Layout Structure
+---
 
-```
-------------------------------------------------------------
-| Disease Diagnosis & Profiling Dashboard                  |
-------------------------------------------------------------
-| Patient Input Panel | Risk Prediction Card               |
-------------------------------------------------------------
-| Model Performance KPI Cards                              |
-------------------------------------------------------------
-| Confusion Matrix | Classification Report                 |
-------------------------------------------------------------
-| Feature Importance | Risk Distribution Chart             |
-------------------------------------------------------------
-| Patient Risk Profiling (Gauge / Radar / Vitals Cards)    |
-------------------------------------------------------------
+## ✅ Step 1: Understand File Structure (Diagram + Purpose)
+
+### 📁 Project Structure
+
+```id="f3k9xp"
+disease-dashboard/
+│
+├── index.html
+├── css/
+│   └── styles.css
+├── js/
+│   └── dashboard.js
+│
+├── models/
+│       model.pkl
+│
+├── training/
+│       train_model.py
+│       notebook.ipynb
+│
+└── app.py
 ```
 
----
+### 📌 Purpose of Each File
 
-# 🧩 Section-Wise Implementation Requirements
-
-## 1️⃣ Dashboard Header
-
-Include:
-
-* Dashboard Title
-* Model Name Badge (RandomForestClassifier)
-* Dataset Name
-* Date/Session Info
-* Optional Dark Mode Toggle
+| File/Folder        | Purpose                              |
+| ------------------ | ------------------------------------ |
+| **index.html**     | Main dashboard UI                    |
+| **styles.css**     | Styling and layout design            |
+| **dashboard.js**   | Handles API calls and UI updates     |
+| **models/**        | Stores trained ML model              |
+| **train_model.py** | Converts notebook into trained model |
+| **notebook.ipynb** | Used for ML training (Random Forest) |
+| **app.py**         | Backend API server                   |
 
 ---
 
-## 2️⃣ Patient Input & Live Prediction Section
+## ✅ Step 2: Design Dashboard (index.html Structure)
 
-### A. Patient Input Form
+Use:
 
-Include the following fields:
+* Bootstrap 5
+* DC.js
+* Crossfilter2
+* D3.js
 
-* Age (Number)
-* Gender (Dropdown: Male/Female)
-* Blood Pressure
-* Glucose
-* Cholesterol
-* BMI
-* Predict Button
+### 📊 Dashboard Layout Diagram
 
-### B. Risk Prediction Result Card
+```id="x7m2qa"
+------------------------------------------------------------
+🏥 Disease Diagnosis & Profiling Dashboard
+------------------------------------------------------------
+Header:
+- Title + Model Info + Dataset Info
+------------------------------------------------------------
+Top Section:
+[ Patient Input Form ] [ Risk Prediction Card ]
+------------------------------------------------------------
+KPI Section:
+[ Accuracy ] [ Precision ] [ Recall ] [ F1 Score ]
+------------------------------------------------------------
+Charts Section:
+[ Confusion Matrix ] [ Classification Report ]
+------------------------------------------------------------
+Analysis Section:
+[ Feature Importance Chart ] [ Risk Distribution ]
+------------------------------------------------------------
+Profiling Section:
+[ Patient Risk Visualization (Gauge/Radar/Vitals) ]
+------------------------------------------------------------
+```
 
-Display dynamically:
+### 🎯 Goal
 
-* HIGH RISK (Red Card)
-* LOW RISK (Green Card)
-* Optional: Probability Score
-
----
-
-## 3️⃣ Model Performance KPI Cards
-
-Display the following metrics:
-
-* Accuracy
-* Precision
-* Recall
-* F1 Score
-* Total Test Samples
-
-Each metric should be displayed inside Bootstrap cards.
-
----
-
-## 4️⃣ Confusion Matrix Section
-
-Display a 2x2 confusion matrix as:
-
-* Heatmap OR
-* Styled grid OR
-* Chart visualization
-
-Label axes properly:
-
-* Actual Positive / Negative
-* Predicted Positive / Negative
+* Build a clean, responsive dashboard
+* Use Bootstrap grid system
+* Reserve sections for charts (DC.js)
 
 ---
 
-## 5️⃣ Classification Report Section
+## ✅ Step 3: Create Model Training Script
 
-Display a table containing:
+### 📌 Task
 
-* Class
-* Precision
-* Recall
-* F1-score
-* Support
+Create **train_model.py** using the `.ipynb` file.
 
-Include:
+### 🎯 Purpose
 
-* Class 0
-* Class 1
-* Macro Average
-* Weighted Average
+* Load dataset
+* Perform preprocessing
+* Train Random Forest model
+* Evaluate performance
+* Extract feature importance
 
 ---
 
-## 6️⃣ Feature Importance Section
+## ✅ Step 4: Generate and Save Model
 
-Display feature importance values from RandomForest model.
+### 📌 Task
 
-Recommended:
+Run the training script.
 
-* Horizontal Bar Chart
+### 🎯 Output
 
-Features:
+* Save trained model into:
 
-* Age
-* Gender
-* Blood Pressure
-* Glucose
-* Cholesterol
-* BMI
+```id="n6p4zt"
+/models/model.pkl
+```
 
----
-
-## 7️⃣ Risk Distribution Visualization
-
-Display dataset class distribution:
-
-* High Risk count
-* Low Risk count
-* Percentage values
-
-Recommended charts:
-
-* Donut Chart
-* Pie Chart
-* Bar Chart
+* This model will be used by backend APIs
 
 ---
 
-## 8️⃣ Patient Risk Profiling Section (Advanced)
+## ✅ Step 5: Create Backend API (app.py)
 
-Choose one:
+### 📌 API Design (Names, Routes, Purpose)
 
-* Radar Chart (show patient metrics)
-* Gauge Chart (show risk probability)
-* Vital Cards (display numeric values visually)
+| API Name               | Route                              | Purpose                   |
+| ---------------------- | ---------------------------------- | ------------------------- |
+| Model Info             | `/api/model/info`                  | Show model details        |
+| Model Status           | `/api/model/status`                | Model readiness           |
+| Metrics                | `/api/model/metrics`               | Accuracy, precision, etc. |
+| Confusion Matrix       | `/api/model/confusion-matrix`      | Matrix data               |
+| Classification Report  | `/api/model/classification-report` | Performance table         |
+| Feature Importance     | `/api/model/feature-importance`    | Important features        |
+| Class Distribution     | `/api/data/class-distribution`     | Risk distribution         |
+| Dataset Summary        | `/api/data/summary`                | Dataset info              |
+| Predict                | `/api/predict`                     | Predict disease risk      |
+| Prediction Probability | `/api/predict-probability`         | Risk probability          |
 
----
+### 🎯 Goal
 
-# 🎨 Design Requirements
-
-* Use Bootstrap 5 for layout
-* Use Chart.js (or similar library) for visualizations
-* Separate JS into external file
-* Responsive design required
-* Proper color coding:
-
-  * High Risk → Red
-  * Low Risk → Green
-  * Accuracy → Blue
-  * Warning metrics → Orange
-
----
-
-# 📡 Part 2: Backend API Endpoints (To Be Integrated)
-
-Students must design frontend assuming the following APIs exist.
-
-## 🔷 Model Metadata
-
-* GET /api/model/info
-* GET /api/model/status
-
-## 🔷 Model Performance
-
-* GET /api/model/metrics
-* GET /api/model/confusion-matrix
-* GET /api/model/classification-report
-
-## 🔷 Model Interpretability
-
-* GET /api/model/feature-importance
-
-## 🔷 Dataset Profiling
-
-* GET /api/data/class-distribution
-* GET /api/data/summary
-
-## 🔷 Prediction
-
-* POST /api/predict
-* POST /api/predict-probability (optional)
+* Connect dashboard with ML model
+* Provide structured JSON responses
 
 ---
 
-# 🧠 Technical Expectations
+## ✅ Step 6: Create dashboard.js (Frontend Logic)
 
-Students should demonstrate:
+### 📌 Responsibilities
 
-* Proper dashboard sectioning
-* Clean UI layout
-* Data visualization understanding
-* REST API integration readiness
-* Separation of concerns (HTML, CSS, JS)
-* Explainable AI representation
+dashboard.js connects **index.html ↔ app.py**
 
----
+### 🔧 Tasks
 
-# 🎓 Viva Questions Preparation
+1. On Page Load
 
-Be prepared to explain:
+   * Fetch model metrics
+   * Fetch dataset summary
+   * Load charts
 
-1. Why separate prediction and evaluation endpoints?
-2. Why feature importance is important in healthcare ML?
-3. Difference between confusion matrix and classification report?
-4. Why normalization is required before model training?
-5. How frontend communicates with backend APIs?
+2. Prediction Handling
 
----
+   * Take patient input
+   * Send request to prediction API
+   * Display risk result (High/Low)
 
-# 📦 Submission Requirements
+3. Display Data
 
-Submit:
+   * Update KPI cards
+   * Show classification report
+   * Show feature importance
 
-* index.html
-* style.css
-* dashboard.js
-* Screenshots of dashboard
-* Short report (2–3 pages) explaining design decisions
+4. Chart Rendering
 
----
+   * Confusion Matrix
+   * Risk Distribution
+   * Feature Importance
 
-# 🏁 Evaluation Criteria
+5. Handle
 
-| Criteria                  | Marks |
-| ------------------------- | ----- |
-| UI Design Quality         | 20    |
-| Proper Section Layout     | 15    |
-| Data Visualization        | 20    |
-| API Integration Readiness | 15    |
-| Code Structure            | 15    |
-| Viva Performance          | 15    |
-
-Total: 100 Marks
+   * Loading indicators
+   * Error messages
+   * Dynamic updates
 
 ---
 
-# 🚀 Bonus (Optional)
+## 🎯 Final Flow
 
-* Add export to PDF feature
-* Add prediction history table
-* Add model retrain button (UI only)
-* Add Dark Mode toggle
+```id="t9x5qm"
+User → index.html (Dashboard UI)
+        ↓
+dashboard.js (Frontend Logic)
+        ↓
+app.py (Backend API)
+        ↓
+ML Model (Prediction)
+        ↓
+Response → Dashboard Visualization
+```
 
 ---
 
-**End of Assignment**
